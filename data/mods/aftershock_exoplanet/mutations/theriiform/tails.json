@@ -2,9 +2,9 @@
   {
     "id": "tail_long",
     "type": "body_part",
-    "name": "long tail",
+    "name": "tail",
     "accusative": { "ctxt": "bodypart_accusative", "str": "long tail" },
-    "heading": "long tail",
+    "heading": "tail",
     "heading_multiple": "tails",
     "encumbrance_text": "Balance is hampered.",
     "encumbrance_limit": 25,
@@ -54,7 +54,7 @@
     ],
     "techniques": [ "TAIL_CLUB_BASH", "TAIL_CLUB_BASH_VS_LARGE", "TAIL_CLUB_BASH_CRIT", "TAIL_STAB", "TAIL_STAB_CRIT" ],
     "drench_capacity": 700,
-    "bionic_slots": 0,
+    "bionic_slots": 10,
     "is_limb": true,
     "sub_parts": [ "tail_long_base", "tail_long_center", "tail_long_tip" ],
     "smash_message": "You thwap %s with your tail.",
@@ -90,13 +90,6 @@
     "types": [ "TAIL" ],
     "enchantments": [  ],
     "changes_to": [ "TAIL_LONG", "TAIL_THICK", "TAIL_FIN", "TAIL_RAT", "TAIL_RAPTOR" ]
-  },
-  {
-    "type": "mutation",
-    "id": "TAIL_FIN",
-    "name": { "str": "Tail Fin" },
-    "description": "You have a fin-like tail.  It allows you to swim more quickly.  Prevents wearing non-fabric pants.",
-    "prereqs": [ "TAIL_STUB" ]
   },
   {
     "type": "mutation",
@@ -144,21 +137,9 @@
     "name": { "str": "Tail Spike" },
     "points": 0,
     "vitamin_cost": 130,
-    "visibility": 6,
-    "ugliness": 3,
-    "description": "Your tail ends in a sharp, retractable blade.",
-    "types": [ "TAIL" ],
-    "restricts_gear": [ "leg_hip_l", "leg_hip_r" ],
-    "allowed_items": [ "ALLOWS_TAIL" ],
-    "category": [ "INSECT" ],
-    "threshreq": [ "THRESH_INSECT" ],
-    "allow_soft_gear": true,
-    "attacks": {
-      "attack_text_u": "You sting %s with your tail!",
-      "attack_text_npc": "%1$s stings %2$s with their tail!",
-      "chance": 20,
-      "base_damage": { "damage_type": "stab", "amount": 20 }
-    }
+    "visibility": 0,
+    "ugliness": 0,
+    "description": "Your tail ends in a sharp, retractable blade."
   },
   {
     "type": "mutation",
@@ -168,22 +149,6 @@
     "vitamin_cost": 130,
     "visibility": 7,
     "ugliness": 2,
-    "description": "Your tail ends in a large, club-like mass.  It reduces the balance benefits of your tail, but allows you to use it as a powerful bludgeon.  Prevents wearing non-fabric pants.",
-    "types": [ "TAIL" ],
-    "prereqs": [ "TAIL_THICK" ],
-    "category": [ "CHIMERA" ],
-    "restricts_gear": [ "leg_hip_l", "leg_hip_r" ],
-    "allowed_items": [ "ALLOWS_TAIL" ],
-    "allow_soft_gear": true,
-    "attacks": {
-      "attack_text_u": "You club %s with your tail!",
-      "attack_text_npc": "%1$s clubs %2$s with their tail!",
-      "chance": 20,
-      "base_damage": { "damage_type": "bash", "amount": 30 }
-    },
-    "enchantments": [
-      { "condition": "ALWAYS", "modified_bodyparts": [ { "gain": "afs_tail" } ] },
-      { "values": [ { "value": "DODGE_CHANCE", "add": 3 } ] }
-    ]
+    "description": "Your tail ends in a large club-like mass.  It reduces the balance benefits of your tail, but allows you to use it as a powerful bludgeon.  Prevents wearing non-fabric pants."
   }
 ]

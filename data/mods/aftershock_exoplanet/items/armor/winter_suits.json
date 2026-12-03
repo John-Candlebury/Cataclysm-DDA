@@ -36,7 +36,7 @@
         "encumbrance": 2,
         "coverage": 100,
         "cover_vitals": 100,
-        "covers": [ "arm_l", "arm_r", "hand_l", "hand_r" ]
+        "covers": [ "arm_l", "arm_r", "hand_l", "hand_r", "paw_default_l", "paw_default_r" ]
       },
       {
         "material": [
@@ -119,7 +119,7 @@
         ],
         "encumbrance": 25,
         "coverage": 100,
-        "covers": [ "leg_l", "leg_r", "arm_l", "arm_r", "hand_l", "hand_r" ]
+        "covers": [ "leg_l", "leg_r", "arm_l", "arm_r", "hand_l", "hand_r", "paw_default_l", "paw_default_r" ]
       },
       {
         "material": [
@@ -206,23 +206,7 @@
         "encumbrance": 2,
         "coverage": 100,
         "cover_vitals": 100,
-        "covers": [
-          "head",
-          "torso",
-          "eyes",
-          "mouth",
-          "leg_l",
-          "leg_r",
-          "arm_l",
-          "arm_r",
-          "hand_l",
-          "hand_r",
-          "tail",
-          "animal_paw_l",
-          "animal_paw_r",
-          "paw_default_l",
-          "paw_default_r"
-        ]
+        "covers": [ "head", "torso", "eyes", "mouth", "leg_l", "leg_r", "arm_l", "arm_r", "hand_l", "hand_r" ]
       },
       {
         "material": [
@@ -454,7 +438,20 @@
         "encumbrance": 2,
         "coverage": 100,
         "cover_vitals": 100,
-        "covers": [ "head", "torso", "eyes", "mouth", "leg_l", "leg_r", "arm_l", "arm_r", "hand_l", "hand_r" ]
+        "covers": [
+          "head",
+          "torso",
+          "eyes",
+          "mouth",
+          "leg_l",
+          "leg_r",
+          "arm_l",
+          "arm_r",
+          "hand_l",
+          "hand_r",
+          "paw_default_l",
+          "paw_default_r"
+        ]
       },
       {
         "material": [

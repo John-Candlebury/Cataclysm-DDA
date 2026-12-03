@@ -1,9 +1,58 @@
 [
   {
+    "id": "paw_l",
+    "type": "body_part",
+    "name": "left paw",
+    "name_multiple": "paws",
+    "accusative": { "ctxt": "bodypart_accusative", "str": "left paw" },
+    "accusative_multiple": { "ctxt": "bodypart_accusative", "str": "paws" },
+    "heading": "l. paw",
+    "heading_multiple": "paws",
+    "encumbrance_text": "Manual tasks are slowed.",
+    "main_part": "arm_l",
+    "opposite_part": "paw_r",
+    "hit_size": 1.5,
+    "hit_difficulty": 1.15,
+    "limb_types": "hand",
+    "limb_scores": [ [ "grip", 0.45 ], [ "manip", 0.45, 0.9 ], [ "swim", 0.15 ] ],
+    "side": "left",
+    "techniques": [ "TECH_PAW_PUNCH", "TECH_PAW_PUNCH_WITH_CLAWS", "TECH_PAW_CLAW" ],
+    "flags": [ "HANDS_CANNOT_USE_FIREARMS" ],
+    "hot_morale_mod": 0.5,
+    "cold_morale_mod": 0.5,
+    "fire_warmth_bonus": 1500,
+    "squeamish_penalty": 5,
+    "base_hp": 60,
+    "drench_capacity": 300,
+    "smash_message": "You smash the %s with your paw.",
+    "bionic_slots": 4,
+    "sub_parts": [ "paw_wrist_l", "paw_palm_l", "paw_back_l", "paw_fingers_l" ],
+    "bmi_encumbrance_threshold": 19,
+    "bmi_encumbrance_scalar": 0.17,
+    "similar_bodypart": "paw_default_l"
+  },
+  {
+    "id": "paw_r",
+    "copy-from": "paw_l",
+    "type": "body_part",
+    "name": "right paw",
+    "name_multiple": "paws",
+    "accusative": { "ctxt": "bodypart_accusative", "str": "right paw" },
+    "accusative_multiple": { "ctxt": "bodypart_accusative", "str": "paws" },
+    "heading": "r. paw",
+    "heading_multiple": "paws",
+    "encumbrance_text": "Manual tasks are slowed.",
+    "main_part": "arm_r",
+    "opposite_part": "paw_l",
+    "side": "right",
+    "sub_parts": [ "paw_wrist_r", "paw_palm_r", "paw_back_r", "paw_fingers_r" ],
+    "similar_bodypart": "paw_default_r"
+  },
+  {
     "type": "mutation",
     "id": "AFS_PAWS",
     "name": { "str": "Paws" },
-    "description": "Your hands more closely resemble a pair of paws.  You can still manipulate objects, but they remain less dextrous than a normal hand.  They however allow you to move in a quadrupedal stance.",
+    "description": "Your hands more closely resemble a pair of paws.  Although less dextrous than a human's equivalent, they allow for better quadrupedal movement.",
     "category": [ "AFS_MAMMAL" ],
     "types": [ "HANDS" ],
     "changes_to": [ "PAWS_LARGE" ],
@@ -19,6 +68,9 @@
       "ench_quadruped_movement_half",
       {
         "modified_bodyparts": [ { "lose": "hand_l" }, { "lose": "hand_r" }, { "gain": "paw_l" }, { "gain": "paw_r" } ]
+      },
+      {
+        "values": [ { "value": "RECOIL_MODIFIER", "multiply": 0.5 }, { "value": "WEAPON_DISPERSION", "multiply": 0.1 } ]
       }
     ],
     "triggers": [
@@ -37,14 +89,6 @@
         }
       ]
     ]
-  },
-  {
-    "type": "mutation",
-    "id": "van_derwaals_pads",
-    "name": { "str": "Van der Waals Pads" },
-    "description": "Thin pads on your hands and feet allow you to safely climb vertical surfaces.",
-    "types": [ "CLAWS" ],
-    "points": 1
   },
   {
     "type": "mutation",
