@@ -1,6 +1,6 @@
 [
   {
-    "id": "tail_long",
+    "id": "afs_tail",
     "type": "body_part",
     "name": "tail",
     "accusative": { "ctxt": "bodypart_accusative", "str": "long tail" },
@@ -52,7 +52,7 @@
         "duration_dmg_scaling": 60
       }
     ],
-    "techniques": [ "TAIL_CLUB_BASH", "TAIL_CLUB_BASH_VS_LARGE", "TAIL_CLUB_BASH_CRIT", "TAIL_STAB", "TAIL_STAB_CRIT" ],
+    "techniques": [ "TAIL_STAB", "TAIL_SLASH" ],
     "drench_capacity": 700,
     "bionic_slots": 10,
     "is_limb": true,
@@ -150,5 +150,80 @@
     "visibility": 7,
     "ugliness": 2,
     "description": "Your tail ends in a large club-like mass.  It reduces the balance benefits of your tail, but allows you to use it as a powerful bludgeon.  Prevents wearing non-fabric pants."
+  },
+  {
+    "type": "technique",
+    "id": "TAIL_SLASH",
+    "name": "Tail Slash",
+    "melee_allowed": true,
+    "messages": [ "You slash %s with your tail", "<npcname> slashes %s with their tail" ],
+    "unarmed_allowed": true,
+    "weighting": -2,
+    "reach_ok": false,
+    "attack_vectors": [ "tail_long_tip" ],
+    "knockback_dist": 1,
+    "condition": {
+      "and": [
+        { "math": [ "u_val('size') >= n_val('size')" ] },
+        { "not": { "u_has_effect": "natural_stance" } },
+        { "and": [ { "not": { "npc_has_flag": "GRAB_FILTER" } }, { "not": { "u_has_flag": "GRAB" } } ] }
+      ]
+    },
+    "flat_bonuses": [
+      { "stat": "damage", "type": "cut", "scaling-stat": "str", "scale": 1.5 },
+      { "stat": "damage", "type": "cut", "scaling-stat": "unarmed", "scale": 2.0 },
+      { "stat": "damage", "type": "cut", "scaling-stat": "dex", "scale": 0.25 },
+      { "stat": "movecost", "scaling-stat": "melee", "scale": -1.25 },
+      { "stat": "movecost", "scaling-stat": "dex", "scale": -0.5 }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "TAIL_SLASH",
+    "name": "Tail Slash",
+    "melee_allowed": true,
+    "messages": [ "You slash %s with your tail", "<npcname> slashes %s with their tail" ],
+    "unarmed_allowed": true,
+    "weighting": -12,
+    "reach_ok": false,
+    "attack_vectors": [ "tail_long_tip" ],
+    "knockback_dist": 1,
+    "condition": { "and": [ { "u_has_trait": "TAIL_STING" } ] },
+    "flat_bonuses": [
+      { "stat": "damage", "type": "cut", "scaling-stat": "str", "scale": 0.5 },
+      { "stat": "damage", "type": "cut", "scaling-stat": "unarmed", "scale": 1.0 },
+      { "stat": "damage", "type": "cut", "scaling-stat": "dex", "scale": 0.25 },
+      { "stat": "movecost", "scaling-stat": "melee", "scale": -1.25 },
+      { "stat": "movecost", "scaling-stat": "dex", "scale": -0.5 }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "TAIL_STAB",
+    "name": "Tail Stab",
+    "melee_allowed": true,
+    "messages": [ "You stab %s with your tail", "<npcname> stabs %s with their tail" ],
+    "unarmed_allowed": true,
+    "weighting": -12,
+    "reach_ok": false,
+    "attack_vectors": [ "tail_long_tip" ],
+    "knockback_dist": 1,
+    "condition": { "and": [ { "u_has_trait": "TAIL_STING" } ] },
+    "flat_bonuses": [
+      { "stat": "damage", "type": "pierce", "scaling-stat": "str", "scale": 0.5 },
+      { "stat": "damage", "type": "pierce", "scaling-stat": "unarmed", "scale": 1.0 },
+      { "stat": "damage", "type": "pierce", "scaling-stat": "dex", "scale": 0.25 },
+      { "stat": "movecost", "scaling-stat": "melee", "scale": -1.25 },
+      { "stat": "movecost", "scaling-stat": "dex", "scale": -0.5 }
+    ]
+  },
+  {
+    "type": "attack_vector",
+    "id": "tail_long_tip",
+    "limbs": [ "afs_tail" ],
+    "contact_area": [ "tail_long_tip" ],
+    "strict_limb_definition": true,
+    "encumbrance_limit": 4,
+    "bp_hp_limit": 50
   }
 ]
