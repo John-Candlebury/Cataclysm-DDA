@@ -1,0 +1,14 @@
+[
+  {
+    "type": "mutation",
+    "id": "THRESH_AFS_MAMMAL",
+    "name": { "str": "Theriiform" },
+    "points": 1,
+    "description": "Millions of years of Earth based evolution express themselves across your form in all their varied glory.",
+    "valid": false,
+    "purifiable": false,
+    "threshold": true,
+    "flags": [ "THRESH_ALLOWS_QUADRUPEDAL_MOVEMENT" ],
+    "threshold_substitutes": [ "THRESH_CHIMERA" ]
+  }
+]
