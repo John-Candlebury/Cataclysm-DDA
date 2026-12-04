@@ -2,6 +2,7 @@
   {
     "id": "afs_tail",
     "type": "body_part",
+    "copy-from": "tail_long",
     "name": "tail",
     "accusative": { "ctxt": "bodypart_accusative", "str": "long tail" },
     "heading": "tail",
@@ -10,7 +11,8 @@
     "encumbrance_limit": 25,
     "hp_bar_ui_text": "TAIL",
     "limb_types": "tail",
-    "main_part": "torso",
+    "main_part": "afs_tail",
+    "connected_to": "torso",
     "opposite_part": "tail_long",
     "side": "both",
     "hit_size": 6,
@@ -152,6 +154,16 @@
     "reach_ok": false,
     "attack_vectors": [ "tail_long_tip" ],
     "condition": { "and": [ { "u_has_trait": "TAIL_STING" } ] },
+    "tech_effects": [
+      {
+        "id": "venom_dmg",
+        "chance": 20,
+        "duration": 70,
+        "on_damage": true,
+        "message": "Venom seeps into the wound",
+        "condition": { "u_has_trait": "POISONOUS" }
+      }
+    ],
     "flat_bonuses": [
       { "stat": "damage", "type": "cut", "scaling-stat": "str", "scale": 1.5 },
       { "stat": "damage", "type": "cut", "scaling-stat": "unarmed", "scale": 2.5 },
@@ -165,18 +177,28 @@
     "id": "TAIL_STAB",
     "name": "Tail Stab",
     "melee_allowed": true,
-    "messages": [ "You stab %s with your tail", "<npcname> stabs %s with their tail" ],
+    "messages": [ "You drive your tail deep into %s", "<npcname> stabs %s with their tail" ],
     "unarmed_allowed": true,
     "weighting": 5,
     "reach_ok": false,
     "attack_vectors": [ "tail_long_tip" ],
     "condition": { "and": [ { "u_has_trait": "TAIL_STING" } ] },
+    "tech_effects": [
+      {
+        "id": "venom_dmg",
+        "chance": 80,
+        "duration": 70,
+        "on_damage": true,
+        "message": "You inject venom into %s",
+        "condition": { "u_has_trait": "POISONOUS" }
+      }
+    ],
     "flat_bonuses": [
       { "stat": "damage", "type": "pierce", "scaling-stat": "str", "scale": 1.5 },
       { "stat": "damage", "type": "pierce", "scaling-stat": "unarmed", "scale": 2.5 },
       { "stat": "damage", "type": "pierce", "scaling-stat": "dex", "scale": 1 },
       { "stat": "movecost", "scaling-stat": "melee", "scale": -1.25 },
-      { "stat": "movecost", "scaling-stat": "dex", "scale": -0.5 }
+      { "stat": "movecost", "scaling-stat": "dex", "scale": -1 }
     ]
   },
   {

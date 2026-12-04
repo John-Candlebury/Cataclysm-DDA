@@ -35,6 +35,93 @@
     "extend": { "widgets": [ "cryosuit_power", "shield_layout" ] }
   },
   {
+    "id": "lcla_health_left_layout",
+    "type": "widget",
+    "copy-from": "lcla_health_left_layout",
+    "extend": { "widgets": [ "status_hpg_layout_tail" ] }
+  },
+  {
+    "id": "status_hpg_layout_tail",
+    "type": "widget",
+    "style": "layout",
+    "arrange": "columns",
+    "width": 11,
+    "widgets": [ "bodypart_tail_status_text", "hp_tail_graph_no_label" ]
+  },
+  {
+    "id": "bodypart_tail_status_text",
+    "type": "widget",
+    "bodypart": "tail",
+    "style": "text",
+    "default_clause": { "text": "TAIL" },
+    "clauses": [
+      {
+        "id": "bleedingAndBitten3",
+        "text": "TAIL",
+        "color": "magenta_red",
+        "condition": { "and": [ { "u_has_effect": "bite" }, { "u_is_bleeding": "CRITICAL" } ] }
+      },
+      {
+        "id": "bleedingAndBitten12",
+        "text": "TAIL",
+        "color": "magenta",
+        "condition": {
+          "and": [
+            { "u_has_effect": "bite" },
+            "u_is_bleeding",
+            { "u_bodypart_is_bleeding": { "context_val": "widget" }, "severity": "CRITICAL", "check_sublimbs": true }
+          ]
+        }
+      },
+      { "id": "bleeding3", "text": "TAIL", "color": "red_red", "condition": { "u_is_bleeding": "CRITICAL" } },
+      {
+        "id": "bleeding2",
+        "text": "TAIL",
+        "color": "red",
+        "condition": {
+          "and": [
+            { "u_is_bleeding": "MAJOR" },
+            { "u_bodypart_is_bleeding": { "context_val": "widget" }, "severity": "CRITICAL", "check_sublimbs": true }
+          ]
+        }
+      },
+      {
+        "id": "bleeding1",
+        "text": "TAIL",
+        "color": "light_red",
+        "condition": {
+          "and": [
+            "u_is_bleeding",
+            { "u_bodypart_is_bleeding": { "context_val": "widget" }, "severity": "MAJOR", "check_sublimbs": true }
+          ]
+        }
+      },
+      { "id": "infected", "text": "TAIL", "color": "green", "condition": { "u_has_effect": "infected" } },
+      { "id": "bitten", "text": "TAIL", "color": "blue", "condition": { "u_has_effect": "bite" } },
+      {
+        "color": "c_light_blue",
+        "text": "TAIL",
+        "condition": { "u_bodypart_is_wounded_and_fixable": { "context_val": "widget" }, "check_sublimbs": true },
+        "id": "wounded_fixable"
+      },
+      {
+        "color": "c_cyan",
+        "text": "TAIL",
+        "condition": { "u_bodypart_is_wounded": { "context_val": "widget" }, "check_sublimbs": true },
+        "id": "wounded"
+      }
+    ],
+    "flags": [ "W_LABEL_NONE" ]
+  },
+  {
+    "id": "hp_tail_graph_no_label",
+    "type": "widget",
+    "label": "TAIL",
+    "var": "bp_hp",
+    "bodypart": "tail",
+    "copy-from": "hitpoint_graph_no_label"
+  },
+  {
     "id": "shield_layout",
     "type": "widget",
     "style": "layout",
